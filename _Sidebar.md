@@ -6,7 +6,7 @@
 
 **[Expirations](https://github.com/AtomicLoans/atomicloans-rfc/wiki/Expirations)**
 
-**[Lending](https://github.com/AtomicLoans/atomicloans-rfc/wiki/Lending)**
+**[Borrowing and Lending](https://github.com/AtomicLoans/atomicloans-rfc/wiki/Borrowing-and-Lending)**
 
 **[Borrowing](https://github.com/AtomicLoans/atomicloans-rfc/wiki/Borrowing)**
 
