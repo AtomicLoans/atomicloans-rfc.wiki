@@ -12,3 +12,6 @@
 
 * **[Sales](https://github.com/AtomicLoans/atomicloans-rfc/wiki/Sales)**
 
+**Bitcoin Scripts**
+
+**[Collateral](https://github.com/AtomicLoans/atomicloans-rfc/wiki/Collateral)**
