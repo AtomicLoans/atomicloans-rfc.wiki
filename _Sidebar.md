@@ -4,6 +4,8 @@
 
 **[Lending](https://github.com/AtomicLoans/atomicloans-rfc/wiki/Lending)**
 
+**[Borrowing](https://github.com/AtomicLoans/atomicloans-rfc/wiki/Borrowing)**
+
 **[Liquidations](https://github.com/AtomicLoans/atomicloans-rfc/wiki/Liquidations)**
 
 **Ethereum Contracts:**
