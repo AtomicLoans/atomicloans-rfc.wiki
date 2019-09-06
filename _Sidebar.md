@@ -4,4 +4,6 @@
 
 **[Funds](https://github.com/AtomicLoans/atomicloans-rfc/wiki/Funds)**
 
+**[Sales](https://github.com/AtomicLoans/atomicloans-rfc/wiki/Sales)**
+
 **[Liquidations](https://github.com/AtomicLoans/atomicloans-rfc/wiki/Liquidations)**
