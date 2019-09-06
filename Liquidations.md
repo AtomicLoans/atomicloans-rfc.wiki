@@ -12,7 +12,7 @@ Liquidations
 7. Alice and Bob can now collect Dave’s payment because 2 of A,B,C plus D have all been revealed.
 8. Dave can retrieve the collateral because 2 of A,B,C have been revealed.
 
-If Dave fails to reveal secret D in time:
+**If Dave fails to reveal secret D in time:**
 1. A and B never get revealed.
 2. Next sale, 2-of-3 multisig from Alice, Bob, Carol can move the funds to a new swap script.
 
@@ -21,7 +21,7 @@ If Alice, Bob, and Carol fail to reveal secrets A, B, C in time:
 2. If none of A,B,C were revealed, the collateral can stay where it is. (For the next sale attempt, Alice and Bob will move it with a multisig, after the first sale has expired.)
 3. If one of those secrets was revealed, then the “back” signatures must be used to protect the non-revealing party.
 
-If somebody just drops off the face of the planet:
+**If somebody just drops off the face of the planet:**
 1. After the liquidation has fully expired, Alice and Bob can get the collateral (refundable to Alice and seizable to Bob).
 
 * “back” just has to mean moving collateral to somewhere Dave can’t get at it.
