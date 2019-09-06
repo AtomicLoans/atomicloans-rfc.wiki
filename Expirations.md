@@ -8,13 +8,13 @@ Lending / borrowing portion of the protocol expirations are as follows:
 
 * Liquidation Expiration: 7 days after the Loan Expiration. After this, Bob will be able to seize the seizable collateral. 
 
-* Seizure Expiration: 2 days after the Liquidation Expiration. 
+* Seizure Expiration: 2 days after the Liquidation Expiration. After this Alice, can refund the seizable collateral. 
 
 
 Liquidation portion of the protocol expirations are as follows: 
 
-* Swap Expiration
+* Swap Expiration: 2 hours where Dave can claim the collateral swap before the transaction to move it back to the original collateral script will be broadcast. 
 
-* Liquidation Expiration
+* Settlement Expiration: 4 hours where Alice and Bob can `Sales.accept` the liquidation before Dave will be able to refund it. 
 
-* Settlement Expiration
+* Liquidation Expiration: Same as previous definition (as well as same timestamp)
