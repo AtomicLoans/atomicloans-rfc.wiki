@@ -19,3 +19,5 @@
 * **[Collateral Swap](https://github.com/AtomicLoans/atomicloans-rfc/wiki/Collateral-Swap)**
 
 **Agent**
+
+* **[API](https://github.com/AtomicLoans/atomicloans-rfc/wiki/API)**
