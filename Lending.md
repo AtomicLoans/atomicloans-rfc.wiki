@@ -12,9 +12,10 @@
 
 1. Bob or Carol can cancel the loan by calling `Loans.cancel` which will reveal `Secret B` or `Secret C` necessary for unlocking the collateral
 
-**If Bob fails to accept the repayment of the loan**
+**If Bob or Carol fails to accept the repayment of the loan**
+
+1. Alice can call `Loans.refund` to refund the repaid loan amount. Liquidation cannot occur, so instead Alice will simply receive the refundable collateral. 
 
 **If Alice fails to maintain the minimum collateralization ratio **
 
-
-
+1. Dave can call `Loans.liquidate` to start the [Liquidation](https://github.com/AtomicLoans/atomicloans-rfc/wiki/Liquidations) process
