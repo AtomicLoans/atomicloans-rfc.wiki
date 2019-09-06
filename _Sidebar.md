@@ -4,11 +4,13 @@
 
 **[Secrets](https://github.com/AtomicLoans/atomicloans-rfc/wiki/Secrets)**
 
+**[Expirations](https://github.com/AtomicLoans/atomicloans-rfc/wiki/Expirations)**
+
 **[Lending](https://github.com/AtomicLoans/atomicloans-rfc/wiki/Lending)**
 
 **[Borrowing](https://github.com/AtomicLoans/atomicloans-rfc/wiki/Borrowing)**
 
-**[Liquidations](https://github.com/AtomicLoans/atomicloans-rfc/wiki/Liquidations)**
+**[Liquidating](https://github.com/AtomicLoans/atomicloans-rfc/wiki/Liquidations)**
 
 **Ethereum Contracts:**
 
