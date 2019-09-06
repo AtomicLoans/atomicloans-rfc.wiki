@@ -14,4 +14,6 @@
 
 **Bitcoin Scripts**
 
-**[Collateral](https://github.com/AtomicLoans/atomicloans-rfc/wiki/Collateral)**
+* **[Collateral](https://github.com/AtomicLoans/atomicloans-rfc/wiki/Collateral)**
+
+* **[Collateral Swap](https://github.com/AtomicLoans/atomicloans-rfc/wiki/Collateral-Swap)**
