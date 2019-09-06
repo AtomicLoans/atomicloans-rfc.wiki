@@ -2,7 +2,7 @@ The relevant actors are as follows:
 
 * Alice (borrower)
 * Bob (lender)
-* Carol (automated agent)
-* David (auction bidder)
+* Carol (arbiter)
+* David (liquidator)
 * Third parties who update oracles
 * Uninvolved third-party mischief makers
