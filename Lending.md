@@ -4,10 +4,18 @@
 3. Bob's agent requests a loan on behalf of the borrower by calling `Funds.request`. This moves the stablecoin tokens to the `Loans` contract, and creates a new `Loan`. 
 4. Alice locks her Bitcoin into the [Bitcoin Collateral script](https://github.com/AtomicLoans/atomicloans-rfc/wiki/Collateral)
 5. Once the Bitcoin transaction has at least 1 confirmation, Bob calls `Loan.approve` to approve the locking of the collateral
-6. Alice calls `Loans.withdraw` and reveals `Secret A1` to receive stablecoin tokens. 
-7. 
+6. Alice calls `Loans.withdraw` and reveals `Secret A` to receive stablecoin tokens. 
+7. Alice maintains her collateralization ratio for the duration of the loan, ensuring that the loan doesn't get liquidated by calling `Loans.repay` for partial repayments when necessary
+8. Before the end of the loan period, Alice calls `Loans.repay` to repay the entire principal + interest owed in the loan. 
+9. Bob accepts the repayment by calling `Loans.accept` and revealing `Secret B`
 
 **If Bob fails to approve locking of the collateral**
 
 1. Bob or Carol can cancel the loan by calling `Loans.cancel` which will reveal `Secret B` or `Secret C` necessary for unlocking the collateral
+
+**If Bob fails to accept the repayment of the loan**
+
+**If Alice fails to maintain the minimum collateralization ratio **
+
+
 
