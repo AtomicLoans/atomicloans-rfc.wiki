@@ -2,6 +2,8 @@
 
 **[Actors](https://github.com/AtomicLoans/atomicloans-rfc/wiki/Actors)**
 
+**[Lending](https://github.com/AtomicLoans/atomicloans-rfc/wiki/Lending)**
+
 **[Liquidations](https://github.com/AtomicLoans/atomicloans-rfc/wiki/Liquidations)**
 
 **Ethereum Contracts:**
