@@ -10,7 +10,7 @@ The secrets used in the lending/borrowing portion of the protocol are as follows
 The secrets used for liquidations are as follows:
 
 * Secret A
-    * Revealed by Alice **after 30 minutes** after Carol has provided a signature for the collateral swap p2sh to retrun to the collateral p2sh **if Bob has not revealed Secret B**
+    * Revealed by Alice **after 30 minutes** after Carol has provided a signature for the collateral swap p2sh to return to the collateral p2sh **if Bob has not revealed Secret B**
 * Secret B
 * Secret C
 
