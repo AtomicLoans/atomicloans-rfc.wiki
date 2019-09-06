@@ -1,0 +1,1 @@
+https://github.com/AtomicLoans/atomicloans-rfc/wiki/Getting-Started
