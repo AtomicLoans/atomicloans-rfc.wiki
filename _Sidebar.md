@@ -2,6 +2,8 @@
 
 **[Actors](https://github.com/AtomicLoans/atomicloans-rfc/wiki/Actors)**
 
+**[Secrets](https://github.com/AtomicLoans/atomicloans-rfc/wiki/Secrets)**
+
 **[Lending](https://github.com/AtomicLoans/atomicloans-rfc/wiki/Lending)**
 
 **[Borrowing](https://github.com/AtomicLoans/atomicloans-rfc/wiki/Borrowing)**
