@@ -6,9 +6,9 @@ Lending / borrowing portion of the protocol expirations are as follows:
 
 * Accept Expiration: 2 days after the loan expiration. Bob or Carol has 2 days to accept the loan repayment, or Alice will be able to call `Loans.refund` and refund the principal + interest repayment. 
 
-* Liquidation Expiration: 
+* Liquidation Expiration: 7 days after the Loan Expiration. After this, Bob will be able to seize the seizable collateral. 
 
-* Seizure Expiration
+* Seizure Expiration: 2 days after the Liquidation Expiration. 
 
 
 Liquidation portion of the protocol expirations are as follows: 
