@@ -1,20 +1,20 @@
 Lending / borrowing portion of the protocol expirations are as follows: 
 
-Approve Expiration
+* Approve Expiration
 
-Loan Expiration
+* Loan Expiration
 
-Accept Expiration
+* Accept Expiration
 
-Liquidation Expiration
+* Liquidation Expiration
 
-Seizure Expiration
+* Seizure Expiration
 
 
 Liquidation portion of the protocol expirations are as follows: 
 
-Swap Expiration
+* Swap Expiration
 
-Liquidation Expiration
+* Liquidation Expiration
 
-Settlement Expiration
+* Settlement Expiration
