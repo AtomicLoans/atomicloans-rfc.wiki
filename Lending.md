@@ -16,6 +16,6 @@
 
 1. Alice can call `Loans.refund` to refund the repaid loan amount. Liquidation cannot occur, so instead Alice will simply receive the refundable collateral. 
 
-**If Alice fails to maintain the minimum collateralization ratio **
+**If Alice fails to maintain the minimum collateralization ratio**
 
 1. Dave can call `Loans.liquidate` to start the [Liquidation](https://github.com/AtomicLoans/atomicloans-rfc/wiki/Liquidations) process
