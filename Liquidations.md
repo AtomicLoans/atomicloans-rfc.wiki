@@ -1,7 +1,3 @@
-Liquidations
-
-
-
 
 1. Dave kicks off liquidation, providing funds to the `Sales` contract and providing a hash of a secret D and his Bitcoin address.
 2. Alice/Bob/Carol use a 2-of-3 multisig move funds to collateral swap script(s).
