@@ -61,6 +61,6 @@ Many of the steps in the loan process have a _liveness_ requirement. Alice or Bo
 
 ### Note: This is Phase 1 of Atomic Loans
 
-**Phase 2** will involve changing the 2/3 multisig, to a 1/2 + 5/10 multisig (the 2 being Alice / Bob and the 10 being 10 validators. These validators will be parties initially in the mining ecosystem such as F2Pool that are invested in the success of the project so their customers can get access to working capital)
+**Phase 2** will involve changing the 2/3 multisig, to a 1/2 + 5/10 multisig (the 2 being Alice / Bob and the 10 being 10 validators. These validators will be parties initially in the mining ecosystem that are invested in the success of the project so their customers can get access to working capital)
 
 **Phase 3** will involve a trustless Bitcoin-backed loan protocol, without a third party arbiter, using elements of the Lightning network. The refundable and seizable collateral amounts will be updated in a payment channel, with an option penalty for the Lender if they close early. This requires liveliness and will require additional time to develop. 
