@@ -58,3 +58,9 @@ Many of the steps in the loan process have a _liveness_ requirement. Alice or Bo
 
 1. Either Bob or Carol can accept loan repayment or cancel a loan. This is particularly useful for lenders who may be offline at the time a borrower requests a loan.
 2. During an auction, it takes only two out of Alice, Bob, and Carol to move funds to the collateral swap script or to move them back after the sale has expired. This means either party can be offline during the auction.
+
+## Note: This is Phase 1 of Atomic Loans
+
+Phase 2 will involve changing the 2/3 multisig, to a 1/2 + 5/10 multisig (the 2 being Alice / Bob and the 10 being 10 validators. These validators will be parties such as Abelian Group, F2Pool etc.)
+
+Phase 3 will involve a trustless Bitcoin-backed loan protocol, without a third party arbiter, using elements of the Lightning network. This requires liveliness and will require additional time to develop. 
