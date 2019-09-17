@@ -63,4 +63,4 @@ Many of the steps in the loan process have a _liveness_ requirement. Alice or Bo
 
 **Phase 2** will involve changing the 2/3 multisig, to a 1/2 + 5/10 multisig (the 2 being Alice / Bob and the 10 being 10 validators. These validators will be parties such as Abelian Group, F2Pool etc.)
 
-**Phase 3** will involve a trustless Bitcoin-backed loan protocol, without a third party arbiter, using elements of the Lightning network. This requires liveliness and will require additional time to develop. 
+**Phase 3** will involve a trustless Bitcoin-backed loan protocol, without a third party arbiter, using elements of the Lightning network. The refundable and seizable collateral amounts will be updated in a payment channel, with an option penalty for the Lender if they close early. This requires liveliness and will require additional time to develop. 
