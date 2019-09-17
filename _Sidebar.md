@@ -1,4 +1,4 @@
-**[Getting Started](https://github.com/AtomicLoans/atomicloans-rfc/wiki/Getting-Started)**
+**[System Overview](https://github.com/AtomicLoans/atomicloans-rfc/wiki/System-Overview)**
 
 **[Actors](https://github.com/AtomicLoans/atomicloans-rfc/wiki/Actors)**
 
