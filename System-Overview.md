@@ -59,6 +59,15 @@ Many of the steps in the loan process have a _liveness_ requirement. Alice or Bo
 1. Either Bob or Carol can accept loan repayment or cancel a loan. This is particularly useful for lenders who may be offline at the time a borrower requests a loan.
 2. During an auction, it takes only two out of Alice, Bob, and Carol to move funds to the collateral swap script or to move them back after the sale has expired. This means either party can be offline during the auction.
 
+### Further Reading
+
+The following resources are outdated but provide more information about the loan process and rationale:
+
+1. [Atomic Loans: Cryptocurrency Debt Instruments](https://arxiv.org/abs/1901.05117)
+2. [BIP 197 - Hashed Time-Locked Collateral Contract](https://github.com/bitcoin/bips/blob/master/bip-0197.mediawiki)
+3. [ERC 1850 - Hashed Time-Locked Principal Contract Standard](https://github.com/ethereum/EIPs/pull/1850)
+4. [AtomicLoans.io](https://atomicloans.io/)
+
 ### Note: This is Phase 1 of Atomic Loans
 
 **Phase 2** will involve changing the 2/3 multisig, to a 1/2 + 5/10 multisig (the 2 being Alice / Bob and the 10 being 10 validators. These validators will be parties initially in the mining ecosystem that are invested in the success of the project so their customers can get access to working capital)
