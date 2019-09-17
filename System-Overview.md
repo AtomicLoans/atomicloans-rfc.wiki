@@ -1,3 +1,7 @@
+Atomic Loans provides a mechanism for cross-chain collateralized loans. Specifically, the system allows people to borrow Ethereum-based USD stablecoins while locking Bitcoin as collateral. In case of default, an auction is used to liquidate the collateral and make the lender whole. As a fallback for failed auctions, the lender can eventually seize a portion of the collateral.
+
+## Detailed Design
+
 In the description below, we'll use the following characters:
 
 * Alice, who wishes to borrow Ethereum tokens using Bitcoin as collateral.
