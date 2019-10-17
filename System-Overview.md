@@ -29,7 +29,7 @@ Alice can repay the loan principal plus interest on the Ethereum blockchain. Bob
 
 #### Collateral Liquidation
 
-Alice may fail to repay the loan by the end of the loan period, or Bob may fail to accept repayment. In those cases, Alice's collateral is liquidated at a 7% discount. Of the funds raised in the liquidation, Bob receives up to the amount he's owed (principal plus interest), and Alice receives the remainder. The collateral is then paid to the liquidator.
+Alice may fail to repay the loan by the end of the loan period. In those cases, Alice's collateral is liquidated at a 7% discount. Of the funds raised in the liquidation, Bob receives up to the amount he's owed (principal plus interest), and Alice receives the remainder. The collateral is then paid to the liquidator.
 
 Alice's collateral is subject to liquidation in one other case. One of the loan's parameters is a minimum collateralization ratio, which is measured by determining the value of Alice's collateral in USD and comparing it to the amount of the loan. If the collateralization ratio is not maintained, a liquidation may be started even before the end of the loan period.
 
@@ -67,6 +67,21 @@ The following resources are outdated but provide more information about the loan
 2. [BIP 197 - Hashed Time-Locked Collateral Contract](https://github.com/bitcoin/bips/blob/master/bip-0197.mediawiki)
 3. [ERC 1850 - Hashed Time-Locked Principal Contract Standard](https://github.com/ethereum/EIPs/pull/1850)
 4. [AtomicLoans.io](https://atomicloans.io/)
+
+### Open Source Code
+
+The following resources contain the Ethereum smart contracts and Bitcoin scripts involved in the protocol. 
+
+#### Bitcoin:
+
+1. [Collateral P2SH](https://github.com/AtomicLoans/chainabstractionlayer-loans/blob/master/packages/bitcoin-collateral-provider/lib/BitcoinCollateralProvider.js#L75)
+2. [Collateral Swap P2SH](https://github.com/AtomicLoans/chainabstractionlayer-loans/blob/master/packages/bitcoin-collateral-swap-provider/lib/BitcoinCollateralSwapProvider.js#L75)
+
+#### Ethereum:
+
+1. [Funds.sol](https://github.com/AtomicLoans/atomicloans-eth-contracts/blob/master/contracts/Funds.sol)
+2. [Loans.sol](https://github.com/AtomicLoans/atomicloans-eth-contracts/blob/master/contracts/Loans.sol)
+3. [Sales.sol](https://github.com/AtomicLoans/atomicloans-eth-contracts/blob/master/contracts/Sales.sol)
 
 ### Note: This is Phase 1 of Atomic Loans
 
