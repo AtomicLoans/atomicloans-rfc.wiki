@@ -79,7 +79,7 @@ The following resources contain the Ethereum smart contracts and Bitcoin scripts
 
 #### Ethereum:
 
-1. [Funds.sol - Contract which manages the lender funds and interest rates](https://github.com/AtomicLoans/atomicloans-eth-contracts/blob/master/contracts/Funds.sol)
+1. [Funds.sol - Lender funds and interest rate management contract](https://github.com/AtomicLoans/atomicloans-eth-contracts/blob/master/contracts/Funds.sol)
 2. [Loans.sol - Contract which manages debt agreements](https://github.com/AtomicLoans/atomicloans-eth-contracts/blob/master/contracts/Loans.sol)
 3. [Sales.sol - Contract which manages liquidations](https://github.com/AtomicLoans/atomicloans-eth-contracts/blob/master/contracts/Sales.sol)
 
