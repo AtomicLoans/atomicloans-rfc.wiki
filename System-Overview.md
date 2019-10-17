@@ -1,4 +1,4 @@
-Atomic Loans provides a mechanism for cross-chain collateralized loans. Specifically, the system allows people to borrow Ethereum-based USD stablecoins while locking Bitcoin as collateral. In case of default, an auction is used to liquidate the collateral and make the lender whole. As a fallback for failed auctions, the lender can eventually seize a portion of the collateral.
+Atomic Loans provides a mechanism for cross-chain collateralized loans. Specifically, the system allows people to borrow Ethereum-based USD stablecoins while locking Bitcoin as collateral. In case of default, the collateral is liquidated to make the lender whole. As a fallback for failed liquidations, the lender can eventually seize a portion of the collateral.
 
 ## Detailed Design
 
@@ -7,7 +7,7 @@ In the description below, we'll use the following characters:
 * Alice, who wishes to borrow Ethereum tokens using Bitcoin as collateral.
 * Bob, who wishes to lend out his Ethereum tokens.
 * Carol, an automated agent who can act on behalf of Alice or Bob when they are unavailable.
-* David, the highest bidder in a collateral liquidation auction.
+* David, the liquidator who buys the collateral at a discount.
 
 #### Loan Establishment
 
@@ -17,9 +17,9 @@ Part of setting up a loan is the establishment of secrets that will be used thro
 
 * A1 is revealed by Alice when she retrieves the loan principal. It can later be used by Bob to seize collateral once the loan has expired.
 * B1 is revealed by Bob to accept loan repayment or to cancel the loan (before Alice has received the principal). Alice can use this secret to reclaim her collateral.
-* A2 and B2 are used as part of the collateral liquidation process in case of default. There are actually multiple A2s and B2s to support multiple auctions.
+* A2 and B2 are used as part of the collateral liquidation process in case of default. There are actually multiple A2s and B2s to support multiple liquidations.
 
-To establish the loan, Alice must lock her collateral in a pair of Bitcoin P2SHs (pay to script hashes): one for the _refundable_ collateral and one for the _seizable_ collateral. At a high level, refundable collateral goes back to Alice unless it's sold in a liquidation auction, and seizable collateral may be seized by Bob if he is not repaid otherwise.
+To establish the loan, Alice must lock her collateral in a pair of Bitcoin P2SHs (pay to script hashes): one for the _refundable_ collateral and one for the _seizable_ collateral. At a high level, refundable collateral goes back to Alice unless it's sold in a liquidation, and seizable collateral may be seized by Bob if he is not repaid otherwise.
 
 Once Bob is satisfied with the locked collateral, he releases the principal to Alice on the Ethereum blockchain. Alice takes this collateral, revealing A1.
 
@@ -29,14 +29,14 @@ Alice can repay the loan principal plus interest on the Ethereum blockchain. Bob
 
 #### Collateral Liquidation
 
-Alice may fail to repay the loan by the end of the loan period, or Bob may fail to accept repayment. In those cases, Alice's collateral is liquidated in an open auction. Of the funds raised in the auction, Bob receives up to the amount he's owed (principal plus interest), and Alice receives the remainder. The collateral is then paid to the auction's high bidder.
+Alice may fail to repay the loan by the end of the loan period, or Bob may fail to accept repayment. In those cases, Alice's collateral is liquidated at a 7% discount. Of the funds raised in the liquidation, Bob receives up to the amount he's owed (principal plus interest), and Alice receives the remainder. The collateral is then paid to the liquidator.
 
-Alice's collateral is subject to liquidation in one other case. One of the loan's parameters is a minimum collateralization ratio, which is measured by determining the value of Alice's collateral in USD and comparing it to the amount of the loan. If the collateralization ratio is not maintained, a liquidation auction may be started even before the end of the loan period.
+Alice's collateral is subject to liquidation in one other case. One of the loan's parameters is a minimum collateralization ratio, which is measured by determining the value of Alice's collateral in USD and comparing it to the amount of the loan. If the collateralization ratio is not maintained, a liquidation may be started even before the end of the loan period.
 
-The auction process is complicated by the need to handle cross-chain interactions. The following is a description of the auction process:
+The liquidation process is complicated by the need to handle cross-chain interactions. The following is a description of the liquidation process:
 
-1. As bidders place their bids, they provide the hash of a secret D1, which locks their bid in the smart contract.
-2. At the end of the auction, the high bidder (David) is established.
+1. The collateral is offered up at a 7% discount.
+2. A third party Liquidator liquidates the collateral by calling the liquidate function and providing tokens to buy this collateral at a discount, as well as provide hash of a secret D1, which locks their liquidation in the smart contract. At this point, the Liquidator (David) is established.
 3. Alice and Bob produce signatures to move all of the collateral into new collateral _swap_ P2SHs.
 4. Alice and Bob also produce signatures to move the collateral _back_ to standard refundable collateral and seizable collateral scripts after a timeout. This is to handle the case where David never reveals D1.
 5. Alice and Bob, once they're both satisfied with the signatures, reveal A2 and B2.
@@ -46,18 +46,18 @@ The auction process is complicated by the need to handle cross-chain interaction
 
 If Alice and Bob fail to move the collateral, David can request a refund of his bid after a timeout.
 
-If David fails to reveal D1 in the time period alotted, Alice and Bob can move the funds back to standard collateral P2SHs (using the "back" scripts established in step 4) and attempt another auction.
+If David fails to reveal D1 in the time period allotted, Alice and Bob can move the funds back to standard collateral P2SHs (using the "back" scripts established in step 4) and attempt another liquidation.
 
 #### Collateral Seizure
 
-For an auction to be successful, both Alice and Bob have to participate by producing signatures and revealing secrets. Up to three auctions can occur. If all of them fail, Bob can seize the seizable portion of the collateral, and Alice can reclaim the refundable portion.
+For an liquidation to be successful, both Alice and Bob have to participate by producing signatures and revealing secrets. Up to three liquidations can occur. If all of them fail, Bob can seize the seizable portion of the collateral, and Alice can reclaim the refundable portion.
 
 #### Using an Automated Agent
 
 Many of the steps in the loan process have a _liveness_ requirement. Alice or Bob need to be online to execute their part of the process before a timeout elapses. As an optional component, Alice and Bob can agree on an _agent_ named Carol. Carol can act on behalf of either Alice or Bob at two key times:
 
 1. Either Bob or Carol can accept loan repayment or cancel a loan. This is particularly useful for lenders who may be offline at the time a borrower requests a loan.
-2. During an auction, it takes only two out of Alice, Bob, and Carol to move funds to the collateral swap script or to move them back after the sale has expired. This means either party can be offline during the auction.
+2. During an liquidation, it takes only two out of Alice, Bob, and Carol to move funds to the collateral swap script or to move them back after the sale has expired. This means either party can be offline during the liquidation.
 
 ### Further Reading
 
