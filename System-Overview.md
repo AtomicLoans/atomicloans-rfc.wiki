@@ -75,13 +75,13 @@ The following resources contain the Ethereum smart contracts and Bitcoin scripts
 #### Bitcoin:
 
 1. [Collateral P2SH](https://github.com/AtomicLoans/chainabstractionlayer-loans/blob/master/packages/bitcoin-collateral-provider/lib/BitcoinCollateralProvider.js#L75)
-2. [Collateral Swap P2SH](https://github.com/AtomicLoans/chainabstractionlayer-loans/blob/master/packages/bitcoin-collateral-swap-provider/lib/BitcoinCollateralSwapProvider.js#L75)
+2. [Collateral Swap P2SH - Used for Liquidator to claim Bitcoin](https://github.com/AtomicLoans/chainabstractionlayer-loans/blob/master/packages/bitcoin-collateral-swap-provider/lib/BitcoinCollateralSwapProvider.js#L75)
 
 #### Ethereum:
 
-1. [Funds.sol](https://github.com/AtomicLoans/atomicloans-eth-contracts/blob/master/contracts/Funds.sol)
-2. [Loans.sol](https://github.com/AtomicLoans/atomicloans-eth-contracts/blob/master/contracts/Loans.sol)
-3. [Sales.sol](https://github.com/AtomicLoans/atomicloans-eth-contracts/blob/master/contracts/Sales.sol)
+1. [Funds.sol - Contract which manages the lender funds and interest rates](https://github.com/AtomicLoans/atomicloans-eth-contracts/blob/master/contracts/Funds.sol)
+2. [Loans.sol - Contract which manages debt agreements](https://github.com/AtomicLoans/atomicloans-eth-contracts/blob/master/contracts/Loans.sol)
+3. [Sales.sol - Contract which manages liquidations](https://github.com/AtomicLoans/atomicloans-eth-contracts/blob/master/contracts/Sales.sol)
 
 ### Note: This is Phase 1 of Atomic Loans
 
