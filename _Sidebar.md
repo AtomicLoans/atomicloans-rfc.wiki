@@ -10,6 +10,8 @@
 
 **[Liquidations](https://github.com/AtomicLoans/atomicloans-rfc/wiki/Liquidations)**
 
+**[Interest Rates](https://github.com/AtomicLoans/atomicloans-rfc/wiki/Interest-Rates)**
+
 **Agent**
 
 * **[API](https://github.com/AtomicLoans/atomicloans-rfc/wiki/API)**
