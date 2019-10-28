@@ -1,10 +1,10 @@
-Interest Rate Model
+## Interest Rate Model
 
-Custom Loan Fund 
+### Custom Loan Fund 
 
 If a lender chooses to deploy funds in a custom loan fund, they can choose their own interest rate. 
 
-Non-Custom Loan Fund
+### Non-Custom Loan Fund
 
 Lenders and borrowers who choose to create a non-custom loan fund participate in the global protocol interest rate model. Rather than have lenders and borrowers negotiate over the interest rate on a per loan basis, the Global Interest rate of the Atomic Loans protocol enables a dynamic interest rate based on the supply and demand of the borrowers and lenders. However, this interest rate model is different than other protocols in the Ethereum space such as Compound, since it accounts for peer to peer loans that are fixed rate and fixed term, with an interest rate that is able to change by a set threshold daily. 
 
