@@ -28,8 +28,17 @@ When setting up the collateral to be locked, both Alice and Bob each use two key
 
 They sign for all the possible collateral value to be sent to HTLC's that can be claimed by the respective parties, with the preimage revealed by Olivia. 
 
+For example, say the current Bitcoin price is $10,000 and the over-collateralization ratio is 200% (collateral BTC amount being 2 BTC). Alice and Bob should sign for all possible output HTLC's representing the principal + interest and the over-collateralization, with PrivA1 and PrivB1. 
 
+```
+Alice 1.01 BTC, Bob 0.99 BTC
+Alice 1 BTC, Bob 1 BTC
+Alice 0.99 BTC, Bob 1.01 BTC
+```
+
+Once the signatures are generated, Alice or Bob can move the collateral to an HTLC by signing using PrivA2 or PrivB2. They should do this once Olivia reveals the preimage for the observed price, allowing them to move the collateral to an HTLC, with a claim digest that correlates to the preimage revealed by Olivia. However, they can move the collateral to this HTLC at any time. If they do this however, they will not have the preimage necessary to claim the collateral, and the other party will be able to wait for the timeout and take all the funds. 
+
+## Vulnerabilities
 
 Inspired by: 
-
 https://adiabat.github.io/dlc.pdf
