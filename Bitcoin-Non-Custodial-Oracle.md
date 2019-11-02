@@ -26,7 +26,7 @@ OP_END
 
 When setting up the collateral to be locked, both Alice and Bob each use two keys.
 
-They sign for all the possible collateral value to be sent to HTLC's that can be claimed by the respective parties, with the preimage revealed by Olivia. 
+They sign for all the possible collateral values to be sent to HTLC's that can be claimed by the respective parties, with the preimage revealed by Olivia. 
 
 For example, say the current Bitcoin price is $10,000 and the over-collateralization ratio is 200% (collateral BTC amount being 2 BTC). Alice and Bob should sign for all possible output HTLC's representing the principal + interest and the over-collateralization, with `PrivA1` and `PrivB1`. 
 
@@ -100,7 +100,11 @@ OP_ELSE
 OP_ENDIF
 ```
 
-This script is used twice. Once for [seizable collateral](https://github.com/AtomicLoans/atomicloans-rfc/wiki/Terms#refundable-collateral) and once for [seizable collateral](https://github.com/AtomicLoans/atomicloans-rfc/wiki/Terms#seizable-collateral).
+This script is used twice. Once for [refundable collateral](https://github.com/AtomicLoans/atomicloans-rfc/wiki/Terms#refundable-collateral) and once for [seizable collateral](https://github.com/AtomicLoans/atomicloans-rfc/wiki/Terms#seizable-collateral).
+
+If the borrower doesn't sign for all the possible collateral values to be sent to HTLC's, then the lender can simply cancel the loan by revealing their preimage. 
+
+If the lender doesn't sign for all the possible collateral values to be sent to the HTLC's, then the borrower can simply not reveal their secret when calling [withdraw](https://github.com/AtomicLoans/atomicloans-eth-contracts/blob/master/contracts/Loans.sol#L378). They will then be able to wait until the Refundable period to retrieve their collateral. During this time, the lenders funds will also be locked until they call [cancel](https://github.com/AtomicLoans/atomicloans-eth-contracts/blob/master/contracts/Loans.sol#L437).
 
 Inspired by: 
 https://adiabat.github.io/dlc.pdf
