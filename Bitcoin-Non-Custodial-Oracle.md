@@ -11,14 +11,14 @@ OP_IF
   OP_3                 +--+
   <borrower pubkey>       |
   <lender pubkey>         |  Liquidation by Lender
-  <lender pubkey 2>       |
+  <lender pubkey 3>       |
   OP_3                    |
   OP_CHECKMULTISIG     +--+
 OP_ELSE
   OP_3                 +--+
-  <borrower pubkey>       |
-  <lender pubkey>         |  Liquidation By Borrower
   <borrower pubkey 2>     |
+  <lender pubkey 2>       |  Liquidation By Borrower
+  <borrower pubkey 3>     |
   OP_3                    |
   OP_CHECKMULTISIG     +--+
 OP_END
@@ -62,15 +62,15 @@ OP_ELSE
     OP_3                           +--+
     <borrower pubkey>                 |
     <lender pubkey>                   |    Liquidation by Lender
-    <lender pubkey 2>                 |
+    <lender pubkey 3>                 |
     OP_3                              |
     OP_CHECKMULTISIG               +--+
   OP_ELSE
     OP_IF
       OP_3                         +--+
-      <borrower pubkey>               |
-      <lender pubkey>                 |    Liquidation by Borrower
       <borrower pubkey 2>             |
+      <lender pubkey 2>               |    Liquidation by Borrower
+      <borrower pubkey 3>             |
       OP_3                            |
       OP_CHECKMULTISIG             +--+
     OP_ELSE
