@@ -110,7 +110,11 @@ If the lender doesn't sign for all the possible collateral values to be sent to 
 
 ## Liquidation Considerations
 
-Since the Lender who is most likely lending out a stablecoin on Atomic Loans, most likely doesn't want to receive Bitcoin at the end of day, there should be consideration in the liquidation process, about converting this Bitcoin to stablecoin. By giving a premium to the lender in the case of default or the minimum collateralization ratio being below 140%, the protocol will allow liquidators to buy the seizable collateral at a 7% discount. In the case that the lender does not accept the repayment of the borrower (in which they have 48 hours to do so), they should receive a penalty of 2% on the seizable collateral. The oracle is responsible for reading the state of the Ethereum chain, and revealing the proper preimage corresponding to this discount or penalty. 
+Since the Lender who is most likely lending out a stablecoin on Atomic Loans, most likely doesn't want to receive Bitcoin at the end of day, there should be consideration in the liquidation process, about converting this Bitcoin to stablecoin. By giving a premium to the lender in the case of default or the minimum collateralization ratio being below 140%, the protocol will allow liquidators to buy the seizable collateral at a 7% discount. In the case that the lender does not accept the repayment of the borrower (in which they have 48 hours to do so), they should receive a penalty of 2% on the seizable collateral. Olivia is responsible for reading the state of the Ethereum chain, and revealing the proper preimage corresponding to this discount or penalty.
+
+## Improving centralization of Oracle
+
+In order to decrease the reliance on Olivia, it is preferable to have multiple unassociated oracles involved in the process. This can be achieved by creating a modified HTLC, with 5/10 preimages required to unlock the seizable or refundable collateral. 
 
 Inspired by: 
 https://adiabat.github.io/dlc.pdf
