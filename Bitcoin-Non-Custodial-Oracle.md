@@ -43,54 +43,61 @@ Once the signatures are generated, Alice or Bob can move the collateral to an HT
 Once concern is what happens if Alice locks her collateral, and signs the necessary outputs, but Bob does not do the same. In this case, the script should follow the following format to mitigate this griefing vector. 
 
 ```
-
-OP_IF,
-      bitcoin.script.number.encode(32),
-      OPS.OP_EQUALVERIFY,
-      OPS.OP_SHA256,
-      Buffer.from(secretHash, 'hex'),
-      OPS.OP_EQUALVERIFY,
-      OPS.OP_DUP,
-      OPS.OP_HASH160,
-      recipientPubKeyHash,
-      OPS.OP_EQUALVERIFY,
-      OPS.OP_CHECKSIG
-      OPS.OP_ELSE,
-        OPS.OP_IF,
-          OPS.OP_2,
-          Buffer.from(borrowerPubKey, 'hex'),
-          Buffer.from(lenderPubKey, 'hex'),
-          Buffer.from(arbiterPubKey, 'hex'),
-          OPS.OP_3,
-          OPS.OP_CHECKMULTISIG,
-        OPS.OP_ELSE,
-          OPS.OP_IF,
-            OPS.OP_SIZE,
-            bitcoin.script.number.encode(32),
-            OPS.OP_EQUALVERIFY,
-            OPS.OP_SHA256,
-            Buffer.from(secretHashA1, 'hex'),
-            OPS.OP_EQUALVERIFY,
-            bitcoin.script.number.encode(liquidationExpiration),
-            OPS.OP_CHECKLOCKTIMEVERIFY,
-            OPS.OP_DROP,
-            OPS.OP_DUP,
-            OPS.OP_HASH160,
-            Buffer.from(seizablePubKeyHash, 'hex'),
-            OPS.OP_EQUALVERIFY,
-            OPS.OP_CHECKSIG,
-          OPS.OP_ELSE,
-            bitcoin.script.number.encode(seizureExpiration),
-            OPS.OP_CHECKLOCKTIMEVERIFY,
-            OPS.OP_DROP,
-            OPS.OP_DUP,
-            OPS.OP_HASH160,
-            Buffer.from(borrowerPubKeyHash, 'hex'),
-            OPS.OP_EQUALVERIFY,
-            OPS.OP_CHECKSIG,
-          OPS.OP_ENDIF,
-        OPS.OP_ENDIF,
-      OPS.OP_ENDIF
+OP_IF
+  OP_SIZE
+  [PUSH 32]
+  OP_EQUALVERIFY
+  [HASHOP]
+  <lender digest>
+  OP_EQUALVERIFY
+  OP_DUP
+  OP_HASH160,
+  <borrower pubkey hash>
+  OP_EQUALVERIFY
+  OP_CHECKSIG
+OP_ELSE
+  OP_IF
+    OP_3
+    <borrower pubkey>
+    <lender pubkey>
+    <lender pubkey 2>
+    OP_3
+    OP_CHECKMULTISIG
+  OP_ELSE
+    OP_IF
+      OP_3
+      <borrower pubkey>
+      <lender pubkey>
+      <borrower pubkey 2>
+      OP_3
+      OP_CHECKMULTISIG
+    OP_ELSE
+      OP_IF
+        OP_SIZE
+        [PUSH 32]
+        OP_EQUALVERIFY
+        [HASHOP]
+        <borrower digest>
+        OP_EQUALVERIFY
+        <liquidation expiration>
+        [TIMEOUTOP]
+        OP_DROP
+        OP_DUP
+        OP_HASH160
+        <seizable pubkey hash>
+      OP_ELSE
+        <seizure expiration>
+        [TIMEOUTOP]
+        OP_DROP
+        OP_DUP
+        OP_HASH160
+        <borrower pubkey hash>
+      OP_ENDIF
+      OP_EQUALVERIFY
+      OP_CHECKSIG
+    OP_ENDIF
+  OP_ENDIF
+OP_ENDIF
 ```
 
 Inspired by: 
