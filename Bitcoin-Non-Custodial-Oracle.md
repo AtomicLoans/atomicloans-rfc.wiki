@@ -100,7 +100,7 @@ OP_ELSE
 OP_ENDIF
 ```
 
-This script is used twice. Once for [https://github.com/AtomicLoans/atomicloans-rfc/wiki/Terms#refundable-collateral](refundable collateral) and once for [seizable collateral](https://github.com/AtomicLoans/atomicloans-rfc/wiki/Terms#seizable-collateral).
+This script is used twice. Once for [seizable collateral](https://github.com/AtomicLoans/atomicloans-rfc/wiki/Terms#refundable-collateral) and once for [seizable collateral](https://github.com/AtomicLoans/atomicloans-rfc/wiki/Terms#seizable-collateral).
 
 Inspired by: 
 https://adiabat.github.io/dlc.pdf
