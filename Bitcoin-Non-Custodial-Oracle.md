@@ -8,19 +8,19 @@ The script for setting up the collateral takes the following form (assume that t
 
 ```
 OP_IF
-  OP_3
-  <borrower pubkey>
-  <lender pubkey>
-  <lender pubkey 3>
-  OP_3
-  OP_CHECKMULTISIG
+  OP_3                 +--+
+  ^borrower pubkey>       |
+  <lender pubkey>         |  Liquidation by Lender
+  vlender pubkey 2>       |
+  OP_3                    |
+  OP_CHECKMULTISIG     +--+
 OP_ELSE
-  OP_3
-  <borrower pubkey 2>
-  <lender pubkey 2>
-  <borrower pubkey 3>
-  OP_3
-  OP_CHECKMULTISIG
+  OP_3                 +--+
+  ^borrower pubkey>       |
+  <lender pubkey>         |  Liquidation By Borrower
+  vborrower pubkey 2>     |
+  OP_3                    |
+  OP_CHECKMULTISIG     +--+
 OP_END
 ```
 
@@ -37,6 +37,8 @@ Alice 0.99 BTC, Bob 1.01 BTC
 ```
 
 Once the signatures are generated, Alice or Bob can move the collateral to an HTLC by signing using `PrivA2` or `PrivB2`. They should do this once Olivia reveals the preimage for the observed price, allowing them to move the collateral to an HTLC, with a claim digest that correlates to the preimage revealed by Olivia. However, they can move the collateral to this HTLC at any time. If they do this however, they will not have the preimage necessary to claim the collateral, and the other party will be able to wait for the timeout and take all the funds. 
+
+Note: 
 
 ## Vulnerabilities
 
