@@ -12,7 +12,7 @@
 
 **[Interest Rates](https://github.com/AtomicLoans/atomicloans-rfc/wiki/Interest-Rates)**
 
-**[Terms](https://github.com/AtomicLoans/atomicloans-rfc/wiki/Terms)
+**[Terms](https://github.com/AtomicLoans/atomicloans-rfc/wiki/Terms)**
 
 **Agent**
 
