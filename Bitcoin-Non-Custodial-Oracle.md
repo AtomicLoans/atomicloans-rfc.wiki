@@ -16,9 +16,9 @@ OP_IF
   OP_CHECKMULTISIG
 OP_ELSE
   OP_3
-  <borrower pubkey>
-  <lender pubkey>
   <borrower pubkey 2>
+  <lender pubkey 3>
+  <borrower pubkey 3>
   OP_3
   OP_CHECKMULTISIG
 OP_END
