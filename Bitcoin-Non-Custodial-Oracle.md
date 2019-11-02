@@ -11,13 +11,13 @@ OP_IF
   OP_3
   <borrower pubkey>
   <lender pubkey>
-  <lender pubkey 2>
+  <lender pubkey 3>
   OP_3
   OP_CHECKMULTISIG
 OP_ELSE
   OP_3
   <borrower pubkey 2>
-  <lender pubkey 3>
+  <lender pubkey 2>
   <borrower pubkey 3>
   OP_3
   OP_CHECKMULTISIG
