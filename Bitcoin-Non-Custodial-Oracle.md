@@ -44,54 +44,54 @@ Once concern is what happens if Alice locks her collateral, and signs the necess
 
 ```
 OP_IF
-  OP_SIZE
-  [PUSH 32]
-  OP_EQUALVERIFY
-  [HASHOP]
-  <lender digest>
-  OP_EQUALVERIFY
-  OP_DUP
-  OP_HASH160,
-  <borrower pubkey hash>
-  OP_EQUALVERIFY
-  OP_CHECKSIG
+  OP_SIZE                          +--+
+  [PUSH 32]                           |
+  OP_EQUALVERIFY                      |
+  [HASHOP]                            |
+  <lender digest>                     |
+  OP_EQUALVERIFY                      |    Unlock after repayment
+  OP_DUP                              |    by Borrower
+  OP_HASH160,                         |
+  <borrower pubkey hash>              |
+  OP_EQUALVERIFY                      |
+  OP_CHECKSIG                      +--+
 OP_ELSE
   OP_IF
-    OP_3
-    <borrower pubkey>
-    <lender pubkey>
-    <lender pubkey 2>
-    OP_3
-    OP_CHECKMULTISIG
+    OP_3                           +--+
+    <borrower pubkey>                 |
+    <lender pubkey>                   |    Liquidation by Lender
+    <lender pubkey 2>                 |
+    OP_3                              |
+    OP_CHECKMULTISIG               +--+
   OP_ELSE
     OP_IF
-      OP_3
-      <borrower pubkey>
-      <lender pubkey>
-      <borrower pubkey 2>
-      OP_3
-      OP_CHECKMULTISIG
+      OP_3                         +--+
+      <borrower pubkey>               |
+      <lender pubkey>                 |    Liquidation by Borrower
+      <borrower pubkey 2>             |
+      OP_3                            |
+      OP_CHECKMULTISIG             +--+
     OP_ELSE
       OP_IF
-        OP_SIZE
-        [PUSH 32]
-        OP_EQUALVERIFY
-        [HASHOP]
-        <borrower digest>
-        OP_EQUALVERIFY
-        <liquidation expiration>
-        [TIMEOUTOP]
-        OP_DROP
-        OP_DUP
-        OP_HASH160
-        <seizable pubkey hash>
+        OP_SIZE                    +--+
+        [PUSH 32]                     |
+        OP_EQUALVERIFY                |
+        [HASHOP]                      |
+        <borrower digest>             |
+        OP_EQUALVERIFY                |    Seizure by Borrower or Lender
+        <liquidation expiration>      |
+        [TIMEOUTOP]                   |
+        OP_DROP                       |
+        OP_DUP                        |
+        OP_HASH160                    |
+        <seizable pubkey hash>     +--+
       OP_ELSE
-        <seizure expiration>
-        [TIMEOUTOP]
-        OP_DROP
-        OP_DUP
-        OP_HASH160
-        <borrower pubkey hash>
+        <seizure expiration>       +--+
+        [TIMEOUTOP]                   |
+        OP_DROP                       |    Refund by Borrower
+        OP_DUP                        |
+        OP_HASH160                    |
+        <borrower pubkey hash>     +--+
       OP_ENDIF
       OP_EQUALVERIFY
       OP_CHECKSIG
