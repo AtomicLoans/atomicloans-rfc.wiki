@@ -9,16 +9,16 @@ The script for setting up the collateral takes the following form (assume that t
 ```
 OP_IF
   OP_3
-  <borrowerPubKey>
-  <lenderPubKey>
-  <lenderPubKey2>
+  <borrower pubkey>
+  <lender pubkey>
+  <lender pubkey 2>
   OP_3
   OP_CHECKMULTISIG
 OP_ELSE
   OP_3
-  <borrowerPubKey>
-  <lenderPubKey>
-  <borrowerPubKey2>
+  <borrower pubkey>
+  <lender pubkey>
+  <borrower pubkey 2>
   OP_3
   OP_CHECKMULTISIG
 OP_END
