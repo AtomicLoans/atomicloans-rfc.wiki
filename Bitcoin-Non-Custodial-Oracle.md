@@ -106,5 +106,9 @@ If the borrower doesn't sign for all the possible collateral values to be sent t
 
 If the lender doesn't sign for all the possible collateral values to be sent to the HTLC's, then the borrower can simply not reveal their secret when calling [withdraw](https://github.com/AtomicLoans/atomicloans-eth-contracts/blob/master/contracts/Loans.sol#L378). They will then be able to wait until the Refundable period to retrieve their collateral. During this time, the lenders funds will also be locked until they call [cancel](https://github.com/AtomicLoans/atomicloans-eth-contracts/blob/master/contracts/Loans.sol#L437), in which case the Borrower can retrieve their collateral.
 
+## Liquidation Considerations
+
+
+
 Inspired by: 
 https://adiabat.github.io/dlc.pdf
