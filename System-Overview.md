@@ -87,4 +87,4 @@ The following resources contain the Ethereum smart contracts and Bitcoin scripts
 
 ### Note: This is V1 of Atomic Loans
 
-**V2** will involve a trustless Bitcoin-backed loan protocol, without a third party arbiter, using a non-custodial Bitcoin price oracle detailed here: https://github.com/AtomicLoans/atomicloans-rfc/wiki/Bitcoin-Non-Custodial-Oracle
+**V2** will involve a trustless Bitcoin-backed loan protocol (other than oracles), without a third party arbiter, using a non-custodial Bitcoin price oracle detailed here: https://github.com/AtomicLoans/atomicloans-rfc/wiki/Bitcoin-Non-Custodial-Oracle
