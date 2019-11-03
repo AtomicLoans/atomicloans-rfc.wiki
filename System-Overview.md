@@ -6,7 +6,7 @@ In the description below, we'll use the following characters:
 
 * Alice, who wishes to borrow Ethereum tokens using Bitcoin as collateral.
 * Bob, who wishes to lend out his Ethereum tokens.
-* Carol, an automated agent who can act on behalf of Alice or Bob when they are unavailable.
+* Carol, an automated agent who aids in the liquidation process.
 * David, the liquidator who buys the collateral at a discount.
 
 #### Loan Establishment
