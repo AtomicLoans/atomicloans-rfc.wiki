@@ -4,7 +4,7 @@ There are three parties involved in the process. Alice, Bob, and Olivia. Alice t
 
 Alice and Bob do not need to trust each other. They must have a separate channel for communicating, and must be able to receive a pre-image from Olivia.
 
-Assuming that the Atomic Loans protocol in the other sections of this RFC remains the same, with the exception of the removal of Carol (https://github.com/AtomicLoans/atomicloans-rfc/wiki/System-Overview). The script for setting up the collateral takes the following form.
+Assuming that the [Atomic Loans protocol](https://github.com/AtomicLoans/atomicloans-rfc/wiki/System-Overview) in the other sections of this RFC remains the same, with the exception of the removal of Carol. The script for setting up the collateral takes the following form.
 
 ```
 OP_IF
