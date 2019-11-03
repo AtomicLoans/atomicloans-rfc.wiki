@@ -85,6 +85,6 @@ The following resources contain the Ethereum smart contracts and Bitcoin scripts
 2. [Loans.sol - Debt Agreement Contract](https://github.com/AtomicLoans/atomicloans-eth-contracts/blob/master/contracts/Loans.sol)
 3. [Sales.sol - Liquidation Contract](https://github.com/AtomicLoans/atomicloans-eth-contracts/blob/master/contracts/Sales.sol)
 
-### Note: This is Phase 1 of Atomic Loans
+### Note: This is V1 of Atomic Loans
 
 **V2** will involve a trustless Bitcoin-backed loan protocol, without a third party arbiter, using a non-custodial Bitcoin price oracle detailed here: https://github.com/AtomicLoans/atomicloans-rfc/wiki/Bitcoin-Non-Custodial-Oracle
