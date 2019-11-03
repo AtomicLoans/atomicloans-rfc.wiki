@@ -42,7 +42,7 @@ Note: For **Liquidation by Borrower**, `PrivA2` and `PrivB2` should be used.
 
 ## Vulnerabilities
 
-Once concern is what happens if Alice locks her collateral, and signs the necessary outputs, but Bob does not do the same. In this case, the script should follow the following format to mitigate this griefing vector. 
+One concern is what happens if Alice locks her collateral, and signs the necessary outputs, but Bob does not do the same. In this case, the script should follow the following format to mitigate this griefing vector. 
 
 ```
 OP_IF
