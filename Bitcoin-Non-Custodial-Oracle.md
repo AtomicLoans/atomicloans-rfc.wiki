@@ -108,6 +108,8 @@ If the borrower doesn't sign for all the possible collateral values to be sent t
 
 If the lender doesn't sign for all the possible collateral values to be sent to the HTLC's, then the borrower can simply not reveal their secret when calling [withdraw](https://github.com/AtomicLoans/atomicloans-eth-contracts/blob/master/contracts/Loans.sol#L378). They will then be able to wait until the Refundable period to retrieve their collateral. During this time, the lenders funds will also be locked until they call [cancel](https://github.com/AtomicLoans/atomicloans-eth-contracts/blob/master/contracts/Loans.sol#L437), in which case the Borrower can retrieve their collateral.
 
+Note: **Seizure by Borrower or Lender** and **Refund by Borrower** is only necessary in the case that Olivia is offline for an extended period of time. 
+
 ## Liquidation Considerations
 
 Since the Lender who is most likely lending out a stablecoin on Atomic Loans, most likely doesn't want to receive Bitcoin at the end of day, there should be consideration in the liquidation process, about converting this Bitcoin to stablecoin. By giving a premium to the lender in the case of default or the minimum collateralization ratio being below 140%, the protocol will allow liquidators to buy the seizable collateral at a 7% discount. In the case that the lender does not accept the repayment of the borrower (in which they have 48 hours to do so), they should receive a penalty of 2% on the seizable collateral. Olivia is responsible for reading the state of the Ethereum chain, and revealing the proper preimage corresponding to this discount or penalty.
