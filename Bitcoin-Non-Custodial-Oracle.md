@@ -24,7 +24,7 @@ OP_ELSE
 OP_END
 ```
 
-When setting up the collateral to be locked, both Alice and Bob each use two keys.
+When setting up the collateral to be locked, both Alice and Bob each use three keys.
 
 They sign for all the possible collateral values to be sent to HTLC's that can be claimed by the respective parties, with the preimage revealed by Olivia. 
 
