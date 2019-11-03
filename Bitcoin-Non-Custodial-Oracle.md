@@ -1,10 +1,10 @@
-Atomic Loans Bitcoin Non-Custodial Oracle provides a mechanism for enabling smart contract like capabilities on Bitcoin using the native functionality of the chain with the use of an Oracle without signing abilities. 
+Atomic Loans Bitcoin Non-Custodial Oracle provides a mechanism for enabling smart contract-like capabilities on the native Bitcoin chain using an Oracle without signing capabilities. 
 
-There are three parties involved in the process. Alice, Bob and Olivia. Alice the borrower, Bob the lender and Olivia the oracle. Olivia does not need to know of Alice or Bob and preferably does not have contact other than broadcasting information. 
+There are three parties involved in the process. Alice, Bob, and Olivia. Alice the borrower, Bob the lender and Olivia the oracle. Olivia does not need to know of Alice or Bob and preferably does not have contact with Alice or Bob other than broadcasting information to them. 
 
-Alice and Bob do not need to trust each other. They must have a channel for communicating, and must be able to receive a preimage from Olivia.
+Alice and Bob do not need to trust each other. They must have a separate channel for communicating, and must be able to receive a pre-image from Olivia.
 
-The script for setting up the collateral takes the following form (assume that the rest of the protocol works the same way, with the exception of the removal of Carol, allowing for Alice to request a loan from Bob, Alice having two hours to lock collateral, and being able to get her collateral back in the case that Bob accepts the repayment: https://github.com/AtomicLoans/atomicloans-rfc/wiki/System-Overview)
+Assuming that the Atomic Loans protocol in the other sections of this RFC remains the same, with the exception of the removal of Carol, the script for setting up the collateral takes the following form. https://github.com/AtomicLoans/atomicloans-rfc/wiki/System-Overview)
 
 ```
 OP_IF
