@@ -28,7 +28,7 @@ When setting up the collateral to be locked, both Alice and Bob each use three k
 
 They sign for all the possible collateral values to be sent to HTLC's that can be claimed by the respective parties, with the preimage revealed by Olivia. 
 
-For example, say the current Bitcoin price is $10,000 and the collateralization ratio is 200% (collateral BTC amount being 2 BTC). Alice and Bob should sign for all possible pairs of HTLC's representing the principal + interest and the over-collateralization amount, **with Alice signing the principal + interest amount using `PrivA1` and Bob signing the over-collateralization amount using `PrivB1`. **
+For example, say the current Bitcoin price is $10,000 and the collateralization ratio is 200% (collateral BTC amount being 2 BTC). Alice and Bob should sign for all possible pairs of HTLC's representing the principal + interest and the over-collateralization amount.
 
 ```
 Alice 1.02 BTC, Bob 0.98 BTC
