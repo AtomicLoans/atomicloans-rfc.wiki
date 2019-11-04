@@ -21,6 +21,6 @@ _Supply Interest Rate Today = min(20%, max(2.5%, Supply Interest Rate Yesterday 
 The model assumes a floor (2.5%) and ceiling (20%) interest rate, with a maximum change in rate per interest update period (in this case, a maximum of 1% interest rate change with 10% change in utilization ratio)
 
 
-The borrowing interest rate is a function of the supply interest rate, and includes a spread, which represents a profit for the arbiter: 
+The borrowing interest rate is a function of the supply interest rate, and includes a fee, which represents a profit for the arbiter: 
 
-_Borrowing Interest Rate Today = Supply Interest Rate Today + S_
+_Borrowing Interest Rate Today = Supply Interest Rate Today + fee_
