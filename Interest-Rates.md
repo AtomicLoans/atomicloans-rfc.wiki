@@ -23,4 +23,4 @@ The model assumes a floor (2.5%) and ceiling (20%) interest rate, with a maximum
 
 The borrowing interest rate is a function of the supply interest rate, and includes a fee, which represents a profit for the arbiter: 
 
-_Borrowing Interest Rate Today = Supply Interest Rate Today + fee_
+_Borrowing Interest Rate Today = Supply Interest Rate Today + Fee Interest Rate_
