@@ -118,6 +118,8 @@ Note: **Seizure by Borrower or Lender** and **Refund by Borrower** is only neces
 
 In most cases, even in the event of liquidations, the Lender who is lending out stablecoin on Atomic Loans would want to receive that stablecoin back, as opposed to Bitcoin. Hence, we propose a liquidation process that involves converting the Lender's share of the Bitcoin collateral to stablecoin. **By giving a premium to the lender in the case of default or the minimum collateralization ratio being below 140%, the protocol will allow liquidators to buy the seizable collateral at a 7% discount. In the case that the lender does not accept the repayment of the borrower (in which they have 48 hours to do so), they should receive a penalty of 2% on the seizable collateral. **Olivia is responsible for reading the state of the Ethereum chain, and revealing the proper preimage corresponding to this discount or penalty.
 
+(give an example)
+
 ## Improving decentralization of Oracle
 
 In order to decrease the reliance on Olivia, it is preferable to have multiple unassociated oracles involved in the process. This can be achieved by creating a modified HTLC, with 5/10 preimages required to unlock the seizable or refundable collateral. 
