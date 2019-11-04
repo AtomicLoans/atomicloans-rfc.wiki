@@ -10,7 +10,7 @@ Lenders and borrowers who choose to create a non-custom loan fund participate in
 
 _U = Borrowed / Supplied_
 
-Fixed rate, fixed term peer to peer loans following a common interest rate modal should follow economic theory with the simple premise where increased demand correlates to higher interest rates, and increase supply correlates to lower interest rates. However this interest rate calculation should take into account the inflexibility of the demand side with regards to loans being fixed term. With this in mind, the protocol implements an *interest update delay* (for example 1 day). This allows the interest rate to change based on supply and demand, without having a massive impact on the exact timing in which borrowers request a loan. The current change in utilization ratio is expressed as the delta between interest update delays, similar to the following: 
+Fixed rate, fixed term peer to peer loans following a common interest rate model should follow economic theory with the simple premise where increased demand correlates to higher interest rates, and increase supply correlates to lower interest rates. However this interest rate calculation should take into account the inflexibility of the demand side with regards to loans being fixed term. With this in mind, the protocol implements an *interest update delay* (for example 1 day). This allows the interest rate to change based on supply and demand, without having a massive impact on the exact timing in which borrowers request a loan. The current change in utilization ratio is expressed as the delta between interest update delays, similar to the following: 
 
 _ΔU = U Today - U Yesterday_
 
