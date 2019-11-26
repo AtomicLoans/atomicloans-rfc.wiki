@@ -69,43 +69,34 @@ OP_ELSE
   OP_IF
     OP_3                           +--+
     <borrower pubkey>                 |
-    <lender pubkey>                   |    Liquidation by Lender
+    <lender pubkey>                   |    Liquidation by Lender or Borrower
     <lender pubkey 3>                 |
     OP_3                              |
     OP_CHECKMULTISIG               +--+
   OP_ELSE
     OP_IF
-      OP_3                         +--+
-      <borrower pubkey 2>             |
-      <lender pubkey 2>               |    Liquidation by Borrower
-      <borrower pubkey 3>             |
-      OP_3                            |
-      OP_CHECKMULTISIG             +--+
+      OP_SIZE                      +--+
+      [PUSH 32]                       |
+      OP_EQUALVERIFY                  |
+      [HASHOP]                        |
+      <borrower digest>               |
+      OP_EQUALVERIFY                  |    Seizure by Borrower or Lender
+      <liquidation expiration>        |
+      [TIMEOUTOP]                     |
+      OP_DROP                         |
+      OP_DUP                          |
+      OP_HASH160                      |
+      <seizable pubkey hash>       +--+
     OP_ELSE
-      OP_IF
-        OP_SIZE                    +--+
-        [PUSH 32]                     |
-        OP_EQUALVERIFY                |
-        [HASHOP]                      |
-        <borrower digest>             |
-        OP_EQUALVERIFY                |    Seizure by Borrower or Lender
-        <liquidation expiration>      |
-        [TIMEOUTOP]                   |
-        OP_DROP                       |
-        OP_DUP                        |
-        OP_HASH160                    |
-        <seizable pubkey hash>     +--+
-      OP_ELSE
-        <seizure expiration>       +--+
-        [TIMEOUTOP]                   |
-        OP_DROP                       |    Refund by Borrower
-        OP_DUP                        |
-        OP_HASH160                    |
-        <borrower pubkey hash>     +--+
-      OP_ENDIF
-      OP_EQUALVERIFY
-      OP_CHECKSIG
+      <seizure expiration>         +--+
+      [TIMEOUTOP]                     |
+      OP_DROP                         |    Refund by Borrower
+      OP_DUP                          |
+      OP_HASH160                      |
+      <borrower pubkey hash>       +--+
     OP_ENDIF
+    OP_EQUALVERIFY
+    OP_CHECKSIG
   OP_ENDIF
 OP_ENDIF
 ```
