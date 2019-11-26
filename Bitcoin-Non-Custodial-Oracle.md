@@ -7,21 +7,11 @@ Alice and Bob do not need to trust each other. They must have a separate channel
 Assuming that the [Atomic Loans protocol](https://github.com/AtomicLoans/atomicloans-rfc/wiki/System-Overview) in the other sections of this RFC remains the same, with the exception of the removal of Carol, the script for setting up the collateral takes the following form.
 
 ```
-OP_IF
-  OP_3                 +--+
-  <borrower pubkey>       |
-  <lender pubkey>         |  Liquidation by Lender
-  <lender pubkey 3>       |
-  OP_3                    |
-  OP_CHECKMULTISIG     +--+
-OP_ELSE
-  OP_3                 +--+
-  <borrower pubkey 2>     |
-  <lender pubkey 2>       |  Liquidation By Borrower
-  <borrower pubkey 3>     |
-  OP_3                    |
-  OP_CHECKMULTISIG     +--+
-OP_END
+OP_2                 +--+
+<borrower pubkey>       |
+<lender pubkey>         |  Liquidation by Lender or Borrower
+OP_2                    |
+OP_CHECKMULTISIG     +--+
 ```
 
 
