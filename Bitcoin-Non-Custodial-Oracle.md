@@ -67,11 +67,10 @@ OP_IF
   OP_CHECKSIG                      +--+
 OP_ELSE
   OP_IF
-    OP_3                           +--+
+    OP_2                           +--+
     <borrower pubkey>                 |
     <lender pubkey>                   |    Liquidation by Lender or Borrower
-    <lender pubkey 3>                 |
-    OP_3                              |
+    OP_2                              |
     OP_CHECKMULTISIG               +--+
   OP_ELSE
     OP_IF
