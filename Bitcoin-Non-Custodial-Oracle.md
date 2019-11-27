@@ -42,7 +42,7 @@ As soon as the preimage is released by Olivia, Alice or Bob would sign using `Pr
 
 One concern is what happens if Alice locks her collateral and signs the necessary outputs, but Bob does not do the same. 
 
-To mitigate this, the parties should sign all the possible outputs prior to Alice locking the collateral into the script. 
+To mitigate this, the parties should sign all the possible outputs prior to Alice locking the collateral into the script (for example by deriving the `p2wsh` address from the debt agreement information).
 
 The script should follow the following format:
 
