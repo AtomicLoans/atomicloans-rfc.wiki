@@ -4,7 +4,7 @@ There are three parties involved in the process. Alice, Bob, and Olivia. Alice t
 
 Alice and Bob do not need to trust each other. They must have a separate channel for communicating, and must be able to receive a preimage from Olivia.
 
-Assuming that the [Atomic Loans protocol](https://github.com/AtomicLoans/atomicloans-rfc/wiki/System-Overview) in the other sections of this RFC remains the same, with the exception of the removal of Carol, the script for setting up the collateral takes the following form.
+Assuming that the [Atomic Loans protocol](https://github.com/AtomicLoans/atomicloans-rfc/wiki/System-Overview) in the other sections of this RFC remains the same, with the exception of the removal of Carol, the script for setting up the collateral takes the form of a 2-of-2 multisig.
 
 ```
 OP_2                 +--+
@@ -15,7 +15,7 @@ OP_CHECKMULTISIG     +--+
 ```
 
 
-When setting up the collateral to be locked, both Alice and Bob each use three keys.
+When setting up the collateral to be locked, both Alice and Bob each use one key.
 
 They sign for all the possible collateral values to be sent to HTLC's that can be claimed by the respective parties, with the preimage revealed by Olivia. 
 
@@ -29,18 +29,22 @@ For example, say the current Bitcoin price is $10,000 and the collateralization 
 0.98 BTC to Alice, 1.02 BTC to Bob
 ```
 
+Note: Alice signs for all the liquidations that can be closed out by Bob, and Bob signs for all the liquidations that can be closed out by Alice. 
+
 Say the current price of Bitcoin has fallen from $10,000 to $9000, and the loan is being liquidated. In this case, the seizable collateral Bob is entitled to would be 1.11 BTC (10,000 / 9000) to cover the loan, and the refundable collateral Alice is entitled to would be 0.89 BTC.
 
-Once the signatures are generated, Alice or Bob can move the collateral to an HTLC by signing using `PrivA3` or `PrivB3`. They should do this once Olivia reveals the preimage for the observed price, allowing them to move the collateral to an HTLC, with a claim digest that correlates to the preimage revealed by Olivia. However, they can move the collateral to this HTLC at any time. If they do this however, they will not have the preimage necessary to claim the collateral, and the other party will be able to wait for the timeout and take all the funds. 
+Once the signatures are generated, Alice or Bob can move the collateral to an HTLC by signing using `PrivA` or `PrivB`. They should do this once Olivia reveals the preimage for the observed price, allowing them to move the collateral to an HTLC, with a claim digest that correlates to the preimage revealed by Olivia. However, they can move the collateral to this HTLC at any time. If they do this however, they will not have the preimage necessary to claim the collateral, and the other party will be able to wait for the timeout and take all the funds. 
 
-As soon as the preimage is released by Olivia, Alice or Bob would sign using `PrivA3` or `PrivB3`, and would claim using this preimage. If Alice signed, she would use `PrivA3` in order to move the collateral to two different outputs. One, to an HTLC with 0.98 BTC that could be claimed by Alice using the preimage revealed by Olivia, and slashed after a timeout by Bob if Alice did not in fact have the preimage from Olivia. The other output would go directly to Bob. By claiming using the preimage from Olivia, Alice would receive 0.98 BTC. The other output of 1.02 BTC, should be sent directly to the address corresponding to the pubkey of Bob.
-
-Note: For **Liquidation by Borrower**, `PrivA2` and `PrivB2` should be used. 
+As soon as the preimage is released by Olivia, Alice or Bob would sign using `PrivA` or `PrivB`, and would claim using this preimage. If Alice signed, she would use `PrivA` in order to move the collateral to two different outputs. One, to an HTLC with 0.98 BTC that could be claimed by Alice using the preimage revealed by Olivia, and slashed after a timeout by Bob if Alice did not in fact have the preimage from Olivia. The other output would go directly to Bob. By claiming using the preimage from Olivia, Alice would receive 0.98 BTC. The other output of 1.02 BTC, should be sent directly to the address corresponding to the pubkey of Bob.
 
 
 ## Vulnerabilities
 
-One concern is what happens if Alice locks her collateral and signs the necessary outputs, but Bob does not do the same. In this case, the script should follow the following format to mitigate this griefing vector. 
+One concern is what happens if Alice locks her collateral and signs the necessary outputs, but Bob does not do the same. 
+
+To mitigate this, the parties should sign all the possible outputs prior to Alice locking the collateral into the script. 
+
+The script should follow the following format:
 
 ```
 OP_IF
@@ -92,9 +96,9 @@ OP_ENDIF
 
 This script is used twice. Once for [refundable collateral](https://github.com/AtomicLoans/atomicloans-rfc/wiki/Terms#refundable-collateral) and once for [seizable collateral](https://github.com/AtomicLoans/atomicloans-rfc/wiki/Terms#seizable-collateral).
 
-If the borrower doesn't sign for all the possible collateral values to be sent to HTLC's, then the lender can simply cancel the loan by revealing their preimage (Secret B1). 
+If the borrower doesn't withdraw the loan after the loan has been approved, then the lender can simply cancel the loan by revealing their preimage (Secret B1). 
 
-If the lender doesn't sign for all the possible collateral values to be sent to the HTLC's, then the borrower can simply not reveal their preimage when calling [withdraw](https://github.com/AtomicLoans/atomicloans-eth-contracts/blob/master/contracts/Loans.sol#L378). They will then be able to wait until the Refundable period to retrieve their collateral. During this time, the lenders funds will also be locked until they call [cancel](https://github.com/AtomicLoans/atomicloans-eth-contracts/blob/master/contracts/Loans.sol#L437), in which case the Borrower can retrieve their collateral.
+If the lender approve the loan after it has been locked, then the borrower can simply not reveal their preimage when calling [withdraw](https://github.com/AtomicLoans/atomicloans-eth-contracts/blob/master/contracts/Loans.sol#L378). They will then be able to wait until the Refundable period to retrieve their collateral. During this time, the lenders funds will also be locked until they call [cancel](https://github.com/AtomicLoans/atomicloans-eth-contracts/blob/master/contracts/Loans.sol#L437), in which case the Borrower can retrieve their collateral. Alternatively, Olivia can also reveal the necessary secret, acting as a state change oracle in order to allow the borrower to retrieve their collateral. 
 
 Note: **Seizure by Borrower or Lender** and **Refund by Borrower** is only necessary in the case that Olivia is offline for an extended period of time and should be seen as a last resort. **Seizure by Borrower** is only possible if Alice has not [withdrawn](https://github.com/AtomicLoans/atomicloans-eth-contracts/blob/master/contracts/Loans.sol#L378) the loan.
 
