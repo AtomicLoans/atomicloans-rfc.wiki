@@ -29,7 +29,7 @@ For example, say the current Bitcoin price is $10,000 and the collateralization 
 0.98 BTC to Alice, 1.02 BTC to Bob
 ```
 
-Note: Alice signs for all the liquidations that can be closed out by Bob, and Bob signs for all the liquidations that can be closed out by Alice. 
+Note: Alice signs for all the liquidations that can be initiated by Bob, and Bob signs for all the liquidations that can be initiated by Alice.
 
 Say the current price of Bitcoin has fallen from $10,000 to $9000, and the loan is being liquidated. In this case, the seizable collateral Bob is entitled to would be 1.11 BTC (10,000 / 9000) to cover the loan, and the refundable collateral Alice is entitled to would be 0.89 BTC.
 
@@ -42,7 +42,7 @@ As soon as the preimage is released by Olivia, Alice or Bob would sign using `Pr
 
 One concern is what happens if Alice locks her collateral and signs the necessary outputs, but Bob does not do the same. 
 
-To mitigate this, the parties should sign all the possible outputs prior to Alice locking the collateral into the script (for example by deriving the `p2wsh` address from the debt agreement information).
+To mitigate this, the parties should sign all the possible outputs prior to Alice locking the collateral into the script (by deriving the `p2wsh` address from the debt agreement information, for instance).
 
 The script should follow the following format:
 
