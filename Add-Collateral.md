@@ -1,0 +1,1 @@
+Adding collateral is done using Summa SPV Proofs Relay.
