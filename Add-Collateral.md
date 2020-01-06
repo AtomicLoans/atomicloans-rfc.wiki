@@ -18,3 +18,8 @@ After 1 confirmations, temporary collateral will increased. Once the proof for 6
 
 In the case that `Refundable` collateral is added when the minimum `Seizable` collateral is not satisfied, that collateral will be added to `unaccountedRefundableCollateral` until `Seizable` collateral is satisfied, in which case that `unaccountedRefundableCollateral` will be moved to `Refundable` collateral. 
 
+### Interfaces
+
+[SPV Relay Interface](https://github.com/AtomicLoans/atomicloans-eth-contracts/blob/master/contracts/ISPVRequestManager.sol)
+
+The `Loans.sol` contract is the SPV Consumer, and receives proofs in the `spv` function.
