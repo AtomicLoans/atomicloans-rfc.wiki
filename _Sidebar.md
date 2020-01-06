@@ -10,6 +10,8 @@
 
 **[Liquidations](https://github.com/AtomicLoans/atomicloans-rfc/wiki/Liquidations)**
 
+**[Add Collateral](https://github.com/AtomicLoans/atomicloans-rfc/wiki/Add-Collateral)**
+
 **[Diagram](https://github.com/AtomicLoans/atomicloans-rfc/wiki/Diagram)**
 
 **[Interest Rates](https://github.com/AtomicLoans/atomicloans-rfc/wiki/Interest-Rates)**
