@@ -2,7 +2,7 @@ Security is the highest priority of the Atomic Loans team. All of our contracts,
 
 ## Audits
 
-The Atomic Loans protocol has been reviewed and audited by [Quantstamp](https://quantstamp.com/audits) and [ConsenSys Dilligence](https://diligence.consensys.net/){:target="_blank"}
+The Atomic Loans protocol has been reviewed and audited by [Quantstamp](https://quantstamp.com/audits) and [ConsenSys Dilligence](https://diligence.consensys.net/)
 
 ### [Quantstamp - February 2020 - Full System Audit](https://atomic.loans/quantstamp_audit.pdf)
 
