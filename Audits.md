@@ -4,4 +4,4 @@ The Atomic Loans protocol has been reviewed and audited by [Quantstamp](https://
 
 [ConsenSys Dilligence - September 2019 - Compound Integration](https://diligence.consensys.net/audits/2019/09/atomic-loans/)
 
-[https://github.com/ConsenSys/atomic-loans-audit-report-2019-07](ConsenSys Dilligence - August 2019 - Preliminary Audit)
+[ConsenSys Dilligence - August 2019 - Preliminary Audit](https://github.com/ConsenSys/atomic-loans-audit-report-2019-07)
