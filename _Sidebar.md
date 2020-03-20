@@ -1,5 +1,7 @@
 **[System Overview](https://github.com/AtomicLoans/atomicloans-rfc/wiki/System-Overview)**
 
+**[Security](https://github.com/AtomicLoans/atomicloans-rfc/wiki/Security)**
+
 **[Actors](https://github.com/AtomicLoans/atomicloans-rfc/wiki/Actors)**
 
 **[Secrets](https://github.com/AtomicLoans/atomicloans-rfc/wiki/Secrets)**
