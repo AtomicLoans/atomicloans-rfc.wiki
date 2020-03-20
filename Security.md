@@ -1,4 +1,4 @@
-
+Security is the highest priority of the Atomic Loans team. All of our contracts, and bitcoin scripts are open source and publicly verifiable.
 
 ## Audits
 
