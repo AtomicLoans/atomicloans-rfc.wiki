@@ -5,7 +5,7 @@ In Atomic Loans, there is two bitcoin collateral addresses for every loan (refun
 Contract addresses:
 
 DAI
-* Funds: 0x7791cF9a85072698e9B805eb8156EC1e9c3fc724
+* Funds: `0x7791cF9a85072698e9B805eb8156EC1e9c3fc724`
 * Loans: 0xa25Ad02862756680Ee8aE7aa9ccC37D3d3F75A4C
 * Sales: 0x3171781bcfCd9E111225CDB42f33E856BA9F7A5a
 * Collateral: 8be077228f4e8977a2366653a75c0eb3d68d86b3
