@@ -1,6 +1,6 @@
-Calculating Total Value Locked (TVL) is not as straightforward as some other protocols completely built on Ethereum. 
+Calculating **Total Value Locked (TVL)** is not as straightforward as some other protocols completely built on Ethereum. 
 
-In Atomic Loans, there is two bitcoin collateral addresses for every loan (refundable and seizable collateral).
+In Atomic Loans, there is **two bitcoin collateral addresses** for every loan (**refundable** and **seizable** collateral).
 
 Contract addresses:
 
