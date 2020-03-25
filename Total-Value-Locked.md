@@ -22,6 +22,7 @@ In Atomic Loans, there is **two bitcoin collateral addresses** for every loan (*
 
 ## Calculating total stablecoins locked in a market
 
-
+To calculate the total amount of stablecoins locked in a market, simply call `Funds.tokenMarketLiquidity()`
 
 ## Calculating total Bitcoin locked in a market
+
