@@ -61,3 +61,7 @@ const pubkh = `7190e8a2c0519a9e70fc250eeb0bdeecef20dee20496517c04d224d4af568c89`
 
 const refundableAddress = bitcoin.payments.p2wsh({ hash: Buffer.from(pubkh, 'hex'), network: bitcoin.networks.bitcoin }).address
 ```
+
+And the refundable address is: `bc1qwxgw3gkq2xdfuu8uy58wkz77anhjphhzqjt9zlqy6gjdft6k3jys8dp9el`
+
+To get the seizable collateral address for a specific loan, call `P2WSH.getP2WSH(loanId, true)`, and use the returned script and pubkeyhash to get calculate the address using the method above.
