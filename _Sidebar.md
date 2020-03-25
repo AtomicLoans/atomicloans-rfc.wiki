@@ -14,6 +14,8 @@
 
 **[Add Collateral](https://github.com/AtomicLoans/atomicloans-rfc/wiki/Add-Collateral)**
 
+**[Total Value Locked](https://github.com/AtomicLoans/atomicloans-rfc/wiki/Total-Value-Locked)**
+
 **[Diagram](https://github.com/AtomicLoans/atomicloans-rfc/wiki/Diagram)**
 
 **[Interest Rates](https://github.com/AtomicLoans/atomicloans-rfc/wiki/Interest-Rates)**
