@@ -60,5 +60,5 @@ const bitcoin = require('bitcoinjs-lib')
 
 const pubkh = `7190e8a2c0519a9e70fc250eeb0bdeecef20dee20496517c04d224d4af568c89`
 
-const refundableAddress = bitcoin.payments.p2wsh({ hash: Buffer.from('7190e8a2c0519a9e70fc250eeb0bdeecef20dee20496517c04d224d4af568c89', 'hex'), network: bitcoin.networks.bitcoin }).address
+const refundableAddress = bitcoin.payments.p2wsh({ hash: Buffer.from(pubkh, 'hex'), network: bitcoin.networks.bitcoin }).address
 ```
