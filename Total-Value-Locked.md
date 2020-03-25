@@ -42,10 +42,23 @@ pubkh: `0x7190e8a2c0519a9e70fc250eeb0bdeecef20dee20496517c04d224d4af568c89`
 
 To convert this value, into the **refundable bitcoin collateral address**, you can use a library like `bitcoinjs-lib`
 
-For example:
+For example using the redeem script:
 
 ```js
 const bitcoin = require('bitcoinjs-lib')
 
-bitcoin.payments.p2wsh({ redeem: { output: Buffer.from('63820120877ca820d3ea1cbf2b52f1e6c8dce97886f0deb6cc19198a4e698c52699c8a6d81b88b13879352877c820120877ca820c1d47fb7af455869979bb2ff3a54388d41ea97dcc50dc1dcfa4bddf07a8108dd879352879351a26976a9149bb1e018d3f5645d34f3b2b8ee94557d26409dac88ac676352210219f611ac366dcd431e54e6f2f6c2e9b9568963fae6a68652d6eba5a4d2711ee92103bb4bf879fcdb250917c79e8a87949497951f0bf4a27b0a50bc056377af75ad502103624022b8923f31746732c8b78dd653e49ad502cde1be7631a65c0d6718f4841153ae676382012088a820221f57b1a4eb990a679b943b42609f4cd0b16c311d5baefad0a6d0a43ef8a8158804d566035fb17576a9149bb1e018d3f5645d34f3b2b8ee94557d26409dac88ac6704d509065fb17576a9149bb1e018d3f5645d34f3b2b8ee94557d26409dac88ac686868', 'hex'), network: bitcoin.networks.bitcoin }, network: bitcoin.networks.bitcoin }).address
+const script = '63820120877ca820d3ea1cbf2b52f1e6c8dce97886f0deb6cc19198a4e698c52699c8a6d81b88b13879352877c820120877ca820c1d47fb7af455869979bb2ff3a54388d41ea97dcc50dc1dcfa4bddf07a8108dd879352879351a26976a9149bb1e018d3f5645d34f3b2b8ee94557d26409dac88ac676352210219f611ac366dcd431e54e6f2f6c2e9b9568963fae6a68652d6eba5a4d2711ee92103bb4bf879fcdb250917c79e8a87949497951f0bf4a27b0a50bc056377af75ad502103624022b8923f31746732c8b78dd653e49ad502cde1be7631a65c0d6718f4841153ae676382012088a820221f57b1a4eb990a679b943b42609f4cd0b16c311d5baefad0a6d0a43ef8a8158804d566035fb17576a9149bb1e018d3f5645d34f3b2b8ee94557d26409dac88ac6704d509065fb17576a9149bb1e018d3f5645d34f3b2b8ee94557d26409dac88ac686868'
+
+
+bitcoin.payments.p2wsh({ redeem: { output: Buffer.from(script, 'hex'), network: bitcoin.networks.bitcoin }, network: bitcoin.networks.bitcoin }).address
+```
+
+Or you can also do it using the pubkeyhash
+
+```js
+const bitcoin = require('bitcoinjs-lib')
+
+const pubkh = `7190e8a2c0519a9e70fc250eeb0bdeecef20dee20496517c04d224d4af568c89`
+
+bitcoin.payments.p2wsh({ hash: Buffer.from('7190e8a2c0519a9e70fc250eeb0bdeecef20dee20496517c04d224d4af568c89', 'hex'), network: bitcoin.networks.bitcoin }).address
 ```
