@@ -20,4 +20,8 @@ In Atomic Loans, there is **two bitcoin collateral addresses** for every loan (*
 * Collateral: `0xacce090abee68402a2fb8e3acbc31b58a9341466`
 * P2WSH: `0x1C6148Cb6EED725d8F2F01b4F24040a855B40191`
 
-Calculating 
+## Calculating total stablecoins locked in a market
+
+
+
+## Calculating total Bitcoin locked in a market
