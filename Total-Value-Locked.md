@@ -40,6 +40,8 @@ script: `0x63820120877ca820d3ea1cbf2b52f1e6c8dce97886f0deb6cc19198a4e698c52699c8
 
 pubkh: `0x7190e8a2c0519a9e70fc250eeb0bdeecef20dee20496517c04d224d4af568c89`
 
+### Convert script / pubkeyhash to address
+
 To convert this value, into the **refundable bitcoin collateral address**, you can use a library like `bitcoinjs-lib`
 
 For example using the redeem script:
