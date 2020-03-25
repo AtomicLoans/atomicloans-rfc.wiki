@@ -1,8 +1,10 @@
+## Intro
+
 Calculating **Total Value Locked (TVL)** is not as straightforward as some other protocols completely built on Ethereum. 
 
 In Atomic Loans, there is **two bitcoin collateral addresses** for every loan (**refundable** and **seizable** collateral).
 
-Contract addresses:
+## Contract addresses
 
 **DAI**
 * Funds: `0x7791cF9a85072698e9B805eb8156EC1e9c3fc724`
@@ -17,3 +19,5 @@ Contract addresses:
 * Sales: `0xf30Cb0Ae1879b18dEb48932A8a6F362e5789EE01`
 * Collateral: `0xacce090abee68402a2fb8e3acbc31b58a9341466`
 * P2WSH: `0x1C6148Cb6EED725d8F2F01b4F24040a855B40191`
+
+Calculating 
