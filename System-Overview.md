@@ -58,7 +58,7 @@ For an liquidation to be successful, both Alice and Bob have to participate by p
 
 Many of the steps in the loan process have a _liveness_ requirement. Alice or Bob need to be online to execute their part of the process before a timeout elapses. As an optional component, Alice and Bob can agree on an _agent_ named Carol. Carol can act on behalf of either Alice or Bob at two key times:
 
-1. Either Bob or Carol can accept loan repayment or cancel a loan. This is particularly useful for lenders who may be offline at the time a borrower requests a loan.
+1. Either Bob or Carol can accept loan repayment or cancel a loan. This is particularly useful for lenders who may be offline at the time a borrower repays a loan.
 2. During an liquidation, it takes only two out of Alice, Bob, and Carol to move funds to the collateral swap script or to move them back after the sale has expired. This means either party can be offline during the liquidation.
 
 ### Further Reading
